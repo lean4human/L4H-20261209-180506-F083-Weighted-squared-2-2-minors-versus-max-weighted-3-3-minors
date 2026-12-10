@@ -13,7 +13,7 @@ native_check_keep_seconds: 0
 portable_guides: false
 project_guide: ''
 release_plan: {}
-repository: the-omega-institute/lean4human-prover-template
+repository: lean4human/L4H-20261209-180506-F083-Weighted-squared-2-2-minors-versus-max-weighted-3-3-minors
 strict_host_adapters: {}
 tool_install_channels: pinned
 tool_versions: {}
