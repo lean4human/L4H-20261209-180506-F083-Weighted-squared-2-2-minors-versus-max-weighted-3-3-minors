@@ -24,6 +24,30 @@
           "value": "该不等式即 MathOverflow 问题 469781 针对标准正交三元组与正对称权重所提出的不等式,也是带权外积距离的距离三角不等式猜想背后的带权比较。\n\n证明先利用外代数中的缩并,对示性权重证明成对族比较(c2),再对权重做阈值(层饼)分解得到带权不等式。借助恒等式 $\\sum p_{ij}^2=\\sum q_{ijk}^2$,通过平移常数处理带符号权重。"
         }
       },
+      "review": {
+        "boundary_cases": "Weights may be zero or negative; $x=y=0$ allowed (both sides 0). $n=3$ is included (single triple). Equality occurs for constant weights.",
+        "correspondence": {
+          "conclusion": "$\\sum_{i<j}a_{ij}p_{ij}^2\\le\\sum_{i<j<k}\\max\\{a_{ij},a_{ik},a_{jk}\\}q_{ijk}^2$.",
+          "correspondence": "The source defines p_{ij}=x_i y_j-x_j y_i and q_{ijk}=det of rows x,y,z on columns i,j,k, and `pMinor`/`qMinor` (via `Matrix.det !![x i, x j, x k; y i, y j, y k; z i, z j, z k]`) are exactly these. The hypotheses n≥3, ‖z‖=1 (`∑ t, z t ^ 2 = 1`), ⟨z,x⟩=⟨z,y⟩=0, and real weights that are symmetric off the diagonal with no sign condition all match Theorem 1. Because the sums over Fin n are guarded by `i < j` and `i < j ∧ j < k`, each pair and each triple is counted once, as the source requires. The conclusion is the displayed inequality (eq:main) with `max (max (a i j) (a i k)) (a j k)`. No assumption is dropped or added, and orthonormal triples such as e_1,e_2,e_3 satisfy the hypotheses.",
+          "definitions": "For $x,y,z\\in\\mathbb R^n$: $p_{ij}=x_iy_j-x_jy_i$ and $q_{ijk}=\\det\\begin{pmatrix}x_i&x_j&x_k\\\\y_i&y_j&y_k\\\\z_i&z_j&z_k\\end{pmatrix}$. Sums are over increasing index tuples $i<j$ and $i<j<k$ in $[n]$.",
+          "hypotheses": "$n\\ge3$; $\\sum_t z_t^2=1$; $\\sum_t z_tx_t=0$; $\\sum_t z_ty_t=0$; $a_{ij}=a_{ji}$ for $i\\ne j$. No sign condition on $a$, no orthonormality of $x,y$.",
+          "reviewer": "site-review-vWAjO2P3q9WB8xbVUzw5zlEzG1HCXisNGYNWdHvVwVo",
+          "scope": "Original curated target direct-562d61ca745b0e4248996eac / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $n\\ge 3$ and let $x,y,z\\in\\mathbb R^n$ with $\\sum_t z_t^2=1$, $\\sum_t z_tx_t=0$ and $\\sum_t z_ty_t=0$ (no orthonormality of $x,y$ is required). Put $p_{ij}=x_iy_j-x_jy_i$ and $q_{ijk}=\\det\\begin{pmatrix}x_i&x_j&x_k\\\\y_i&y_j&y_k\\\\z_i&z_j&z_k\\end{pmatrix}$. For arbitrary real weights $a_{ij}=a_{ji}$ ($i\\ne j$; no sign condition), $\\sum_{i<j}a_{ij}p_{ij}^2\\le\\sum_{i<j<k}\\max\\{a_{ij},a_{ik},a_{jk}\\}\\,q_{ijk}^2$."
+        },
+        "dependencies": "Lemma 2 (pair-family comparison, c2) and a threshold/level-set decomposition of the weights, plus the mass identity $\\sum p_{ij}^2=\\sum q_{ijk}^2$ for the shift to signed weights. Orthonormal case also follows from Lyons (2003), Theorem 6.2.",
+        "domains": "$n\\in\\mathbb N$ with $n\\ge 3$; $x,y,z\\in\\mathbb R^n$; weights $a_{ij}\\in\\mathbb R$ for $i\\ne j$ with $a_{ij}=a_{ji}$ (diagonal unused).",
+        "evidence": {
+          "audit_sha256": "81eae63b9984f9c038d6ca9e827312bf262b89f727d1b2793ce229208e5e9dff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "60caa890dd8c9d97e4f9a0ea26bdcc4fe1d102c4ee4cce5275c987695ee4d428"
+        },
+        "nonvacuity": "The standard basis vectors $x=e_1,y=e_2,z=e_3$ in $\\mathbb R^3$ satisfy the hypotheses (an orthonormal triple, the setting of the MathOverflow question); then $p_{12}=1$, $q_{123}=1$ and the inequality reads $a_{12}\\le\\max\\{a_{12},a_{13},a_{23}\\}$, non-trivial in general for generic orthonormal triples in higher $n$.",
+        "preparer": "site-publication-e5fc928138e27d078b8960da369f781057457edf",
+        "reviewer": "site-review-vWAjO2P3q9WB8xbVUzw5zlEzG1HCXisNGYNWdHvVwVo",
+        "source_sha256": "810f73e4a9c6672206f8cf7a8ba0a0da7ed81d6c7b9a24a378e51072a67cda82",
+        "target_digest": "1abc59754042e03770dec22d0e97bc4a5e714bc70937121e36050b7752c31bd7"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "e5fc928138e27d078b8960da369f781057457edf",
         "sha256": "810f73e4a9c6672206f8cf7a8ba0a0da7ed81d6c7b9a24a378e51072a67cda82"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1abc59754042e03770dec22d0e97bc4a5e714bc70937121e36050b7752c31bd7"
     }
   }
