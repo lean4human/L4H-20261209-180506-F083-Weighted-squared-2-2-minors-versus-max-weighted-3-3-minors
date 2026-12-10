@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 3$ and let $x,y,z\\in\\mathbb R^n$ with $\\sum_t z_t^2=1$, $\\sum_t z_tx_t=0$ and $\\sum_t z_ty_t=0$ (no orthonormality of $x,y$ is required). Put $p_{ij}=x_iy_j-x_jy_i$ and $q_{ijk}=\\det\\begin{pmatrix}x_i&x_j&x_k\\\\y_i&y_j&y_k\\\\z_i&z_j&z_k\\end{pmatrix}$. For arbitrary real weights $a_{ij}=a_{ji}$ ($i\\ne j$; no sign condition), $\\sum_{i<j}a_{ij}p_{ij}^2\\le\\sum_{i<j<k}\\max\\{a_{ij},a_{ik},a_{jk}\\}\\,q_{ijk}^2$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Source: p_{ij} = x_i y_j - x_j y_i (note.tex, Section 1).\ndef pMinor {n : ℕ} (x y : Fin n → ℝ) (i j : Fin n) : ℝ :=\n  x i * y j - x j * y i\n\n-- Source: q_{ijk} = det of the 3x3 matrix with rows x, y, z restricted to columns i, j, k.\nnoncomputable def qMinor {n : ℕ} (x y z : Fin n → ℝ) (i j k : Fin n) : ℝ :=\n  Matrix.det !![x i, x j, x k; y i, y j, y k; z i, z j, z k]\n\n-- Theorem 1 (thm:main): weighted pair minors bounded by triple-maximum-weighted triple minors.\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 3 ≤ n →\n    ∀ (x y z : Fin n → ℝ),\n      (∑ t, z t ^ 2) = 1 →\n      (∑ t, z t * x t) = 0 →\n      (∑ t, z t * y t) = 0 →\n      ∀ (a : Fin n → Fin n → ℝ), (∀ i j, i ≠ j → a i j = a j i) →\n        (∑ i : Fin n, ∑ j : Fin n,\n            if i < j then a i j * pMinor x y i j ^ 2 else 0)\n          ≤ ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,\n            if i < j ∧ j < k then\n              max (max (a i j) (a i k)) (a j k) * qMinor x y z i j k ^ 2\n            else 0\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-e5fc928138e27d078b8960da369f781057457edf",
+  "reading": {
+    "en": {
+      "contribution": "The proof first proves a pair-family comparison for indicator weights (c2), using contraction in the exterior algebra. A threshold (layer-cake) decomposition of the weights then gives the weighted inequality. Signed weights are handled by shifting by a constant, which is allowed by the identity $\\sum p_{ij}^2=\\sum q_{ijk}^2$.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang in this note. The question was posed by user meler on MathOverflow 469781. The orthonormal case follows from Lyons (2003, Theorem 6.2). Miller and Bistroń (arXiv:2509.14727, Lemma 10, eq. (27)) gave a direct proof for complex orthonormal triples and nonnegative weights.",
+      "motivation": "The inequality is the one asked in MathOverflow question 469781 for an orthonormal triple and positive symmetric weights. It is the weighted comparison behind the distance-triangle conjecture for weighted exterior-product distances.",
+      "statement": "Let $n\\ge 3$ and let $x,y,z\\in\\mathbb R^n$ with $\\sum_t z_t^2=1$, $\\sum_t z_tx_t=0$ and $\\sum_t z_ty_t=0$ (no orthonormality of $x,y$ is required). Put $p_{ij}=x_iy_j-x_jy_i$ and $q_{ijk}=\\det\\begin{pmatrix}x_i&x_j&x_k\\\\y_i&y_j&y_k\\\\z_i&z_j&z_k\\end{pmatrix}$. For arbitrary real weights $a_{ij}=a_{ji}$ ($i\\ne j$; no sign condition), $\\sum_{i<j}a_{ij}p_{ij}^2\\le\\sum_{i<j<k}\\max\\{a_{ij},a_{ik},a_{jk}\\}\\,q_{ijk}^2$.",
+      "title": "Weighted squared 2×2 minors versus max-weighted 3×3 minors"
+    },
+    "zh": {
+      "contribution": "证明先利用外代数中的缩并,对示性权重证明成对族比较(c2),再对权重做阈值(层饼)分解得到带权不等式。借助恒等式 $\\sum p_{ij}^2=\\sum q_{ijk}^2$,通过平移常数处理带符号权重。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 在本文中证明。该问题由 MathOverflow 469781 上的用户 meler 提出。标准正交情形可由 Lyons(2003,定理 6.2)推出。Miller 与 Bistroń(arXiv:2509.14727,引理 10,式 (27))对复标准正交三元组和非负权重给出了直接证明。",
+      "motivation": "该不等式即 MathOverflow 问题 469781 针对标准正交三元组与正对称权重所提出的不等式,也是带权外积距离的距离三角不等式猜想背后的带权比较。",
+      "statement": "设 $n\\ge 3$,$x,y,z\\in\\mathbb R^n$ 满足 $\\sum_t z_t^2=1$,$\\sum_t z_tx_t=0$,$\\sum_t z_ty_t=0$(不要求 $x,y$ 标准正交)。令 $p_{ij}=x_iy_j-x_jy_i$,$q_{ijk}=\\det\\begin{pmatrix}x_i&x_j&x_k\\\\y_i&y_j&y_k\\\\z_i&z_j&z_k\\end{pmatrix}$。对任意实权重 $a_{ij}=a_{ji}$($i\\ne j$,无符号限制),有 $\\sum_{i<j}a_{ij}p_{ij}^2\\le\\sum_{i<j<k}\\max\\{a_{ij},a_{ik},a_{jk}\\}\\,q_{ijk}^2$。",
+      "title": "带权 2×2 子式平方和与取最大权的 3×3 子式平方和的比较"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180506-F083-Weighted-squared-2-2-minors-versus-max-weighted-3-3-minors",
+  "review_scope": {
+    "boundary_cases": "Weights may be zero or negative; $x=y=0$ allowed (both sides 0). $n=3$ is included (single triple). Equality occurs for constant weights.",
+    "correspondence": {
+      "conclusion": "$\\sum_{i<j}a_{ij}p_{ij}^2\\le\\sum_{i<j<k}\\max\\{a_{ij},a_{ik},a_{jk}\\}q_{ijk}^2$.",
+      "correspondence": "The source defines p_{ij}=x_i y_j-x_j y_i and q_{ijk}=det of rows x,y,z on columns i,j,k, and `pMinor`/`qMinor` (via `Matrix.det !![x i, x j, x k; y i, y j, y k; z i, z j, z k]`) are exactly these. The hypotheses n≥3, ‖z‖=1 (`∑ t, z t ^ 2 = 1`), ⟨z,x⟩=⟨z,y⟩=0, and real weights that are symmetric off the diagonal with no sign condition all match Theorem 1. Because the sums over Fin n are guarded by `i < j` and `i < j ∧ j < k`, each pair and each triple is counted once, as the source requires. The conclusion is the displayed inequality (eq:main) with `max (max (a i j) (a i k)) (a j k)`. No assumption is dropped or added, and orthonormal triples such as e_1,e_2,e_3 satisfy the hypotheses.",
+      "definitions": "For $x,y,z\\in\\mathbb R^n$: $p_{ij}=x_iy_j-x_jy_i$ and $q_{ijk}=\\det\\begin{pmatrix}x_i&x_j&x_k\\\\y_i&y_j&y_k\\\\z_i&z_j&z_k\\end{pmatrix}$. Sums are over increasing index tuples $i<j$ and $i<j<k$ in $[n]$.",
+      "hypotheses": "$n\\ge3$; $\\sum_t z_t^2=1$; $\\sum_t z_tx_t=0$; $\\sum_t z_ty_t=0$; $a_{ij}=a_{ji}$ for $i\\ne j$. No sign condition on $a$, no orthonormality of $x,y$.",
+      "reviewer": "site-review-vWAjO2P3q9WB8xbVUzw5zlEzG1HCXisNGYNWdHvVwVo",
+      "scope": "Original curated target direct-562d61ca745b0e4248996eac / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $n\\ge 3$ and let $x,y,z\\in\\mathbb R^n$ with $\\sum_t z_t^2=1$, $\\sum_t z_tx_t=0$ and $\\sum_t z_ty_t=0$ (no orthonormality of $x,y$ is required). Put $p_{ij}=x_iy_j-x_jy_i$ and $q_{ijk}=\\det\\begin{pmatrix}x_i&x_j&x_k\\\\y_i&y_j&y_k\\\\z_i&z_j&z_k\\end{pmatrix}$. For arbitrary real weights $a_{ij}=a_{ji}$ ($i\\ne j$; no sign condition), $\\sum_{i<j}a_{ij}p_{ij}^2\\le\\sum_{i<j<k}\\max\\{a_{ij},a_{ik},a_{jk}\\}\\,q_{ijk}^2$."
+    },
+    "dependencies": "Lemma 2 (pair-family comparison, c2) and a threshold/level-set decomposition of the weights, plus the mass identity $\\sum p_{ij}^2=\\sum q_{ijk}^2$ for the shift to signed weights. Orthonormal case also follows from Lyons (2003), Theorem 6.2.",
+    "domains": "$n\\in\\mathbb N$ with $n\\ge 3$; $x,y,z\\in\\mathbb R^n$; weights $a_{ij}\\in\\mathbb R$ for $i\\ne j$ with $a_{ij}=a_{ji}$ (diagonal unused).",
+    "nonvacuity": "The standard basis vectors $x=e_1,y=e_2,z=e_3$ in $\\mathbb R^3$ satisfy the hypotheses (an orthonormal triple, the setting of the MathOverflow question); then $p_{12}=1$, $q_{123}=1$ and the inequality reads $a_{12}\\le\\max\\{a_{12},a_{13},a_{23}\\}$, non-trivial in general for generic orthonormal triples in higher $n$.",
+    "preparer": "site-publication-e5fc928138e27d078b8960da369f781057457edf",
+    "reviewer": "site-review-vWAjO2P3q9WB8xbVUzw5zlEzG1HCXisNGYNWdHvVwVo",
+    "source_sha256": "810f73e4a9c6672206f8cf7a8ba0a0da7ed81d6c7b9a24a378e51072a67cda82",
+    "target_digest": "1abc59754042e03770dec22d0e97bc4a5e714bc70937121e36050b7752c31bd7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "quote_1: bytes 2271..2543 sha256 1c6cbca5e64f8942dafc30b98dcaa1373f59c9cd19839561dfc4b3093865c989; quote_2: bytes 2125..2235 sha256 86307c9001c5966e928e2e0ed34b592027adea7959baf6f6c854720d2a9b5111",
+    "path": "README.md",
+    "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23931737\", \"current_version\": 2, \"doi\": \"10.5281/zenodo.23931738\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 14409, \"sha256\": \"b20fcaf33adee2ae534ff9cdb6b1be5e8a92fd02d76b15445f946edfc4c9ce02\", \"url\": \"/api/v1/collected-papers/mathoverflow-469781-weighted-orthogonal-minors/files/source?version=2\"}, \"work\": \"mathoverflow-469781-weighted-orthogonal-minors\"}",
+    "revision": "e5fc928138e27d078b8960da369f781057457edf",
+    "sha256": "810f73e4a9c6672206f8cf7a8ba0a0da7ed81d6c7b9a24a378e51072a67cda82"
+  },
+  "source_digest": "810f73e4a9c6672206f8cf7a8ba0a0da7ed81d6c7b9a24a378e51072a67cda82",
+  "sources": {
+    "README.md": {
+      "sha256": "810f73e4a9c6672206f8cf7a8ba0a0da7ed81d6c7b9a24a378e51072a67cda82"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Source: p_{ij} = x_i y_j - x_j y_i (note.tex, Section 1).\ndef pMinor {n : ℕ} (x y : Fin n → ℝ) (i j : Fin n) : ℝ :=\n  x i * y j - x j * y i\n\n-- Source: q_{ijk} = det of the 3x3 matrix with rows x, y, z restricted to columns i, j, k.\nnoncomputable def qMinor {n : ℕ} (x y z : Fin n → ℝ) (i j k : Fin n) : ℝ :=\n  Matrix.det !![x i, x j, x k; y i, y j, y k; z i, z j, z k]\n\n-- Theorem 1 (thm:main): weighted pair minors bounded by triple-maximum-weighted triple minors.\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 3 ≤ n →\n    ∀ (x y z : Fin n → ℝ),\n      (∑ t, z t ^ 2) = 1 →\n      (∑ t, z t * x t) = 0 →\n      (∑ t, z t * y t) = 0 →\n      ∀ (a : Fin n → Fin n → ℝ), (∀ i j, i ≠ j → a i j = a j i) →\n        (∑ i : Fin n, ∑ j : Fin n,\n            if i < j then a i j * pMinor x y i j ^ 2 else 0)\n          ≤ ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,\n            if i < j ∧ j < k then\n              max (max (a i j) (a i k)) (a j k) * qMinor x y z i j k ^ 2\n            else 0\n",
+    "state": "preparing",
+    "target_digest": "1abc59754042e03770dec22d0e97bc4a5e714bc70937121e36050b7752c31bd7"
+  },
+  "target_id": "proposition"
+}
